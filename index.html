@@ -8,9 +8,26 @@
 <body>
   <header>
     <h1>Simulador de Remuneraciones</h1>
+
+    <!-- Barra de autenticacion -->
+    <div id="authBar">
+      <div id="authFormContainer">
+        <input type="email" id="authEmail" placeholder="correo@ejemplo.cl">
+        <input type="password" id="authPassword" placeholder="Contraseña">
+        <button id="btnLogin" type="button">Iniciar sesión</button>
+        <button id="btnRegister" type="button">Registrarse</button>
+        <p id="authError" class="auth-error"></p>
+      </div>
+      <div id="userInfo" style="display:none;">
+        <span id="userEmail"></span>
+        <button id="btnLogout" type="button">Cerrar sesión</button>
+      </div>
+    </div>
   </header>
 
   <main>
+    <p id="authMessage" class="auth-message">Inicia sesión para guardar tus liquidaciones.</p>
+
     <form id="formRemuneracion">
       <!-- Datos de la liquidación y personales -->
       <fieldset>
@@ -80,8 +97,24 @@
     </form>
 
     <div id="resultado" class="resultado"></div>
+
+    <!-- Historial de liquidaciones -->
+    <section id="historySection" style="display:none;">
+      <h2>Mis Liquidaciones</h2>
+      <div id="historyList"></div>
+    </section>
   </main>
 
+  <!-- CDN libs -->
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/jspdf@2.5.2/dist/jspdf.umd.min.js"></script>
+
+  <!-- App modules (orden importa) -->
+  <script src="supabase-client.js"></script>
+  <script src="auth-ui.js"></script>
+  <script src="liquidaciones-db.js"></script>
+  <script src="history-ui.js"></script>
   <script src="script.js"></script>
 </body>
 </html>
